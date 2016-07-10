@@ -2,7 +2,11 @@
 
 This roadmap include the future plan for both Albireo and [Deneb](https://github.com/lordfriend/Deneb) project.
 
-##v0.5.0
+##v0.7.0
+- [Add Bangumi.tv account binding](https://github.com/lordfriend/Albireo/issues/14)
+
+
+##v0.6.0
 - [Auto fill the incomplete episode information with a scanner](https://github.com/lordfriend/Albireo/issues/10)
 
 ##v0.4.0
