@@ -1,6 +1,4 @@
 
-### HTTP API
-
 Admin API
 
 root: /api/admin/
