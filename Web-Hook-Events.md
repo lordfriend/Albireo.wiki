@@ -60,7 +60,7 @@ When user change its favorite, include add, change status of a favorite, this ev
 | field name | type   | example                 | explanation                                              |
 |------------|--------|-------------------------|----------------------------------------------------------|
 | event_type | string | "USER_FAVORITE_CHANGED" | This value is constant value on this type of event       |
-| favorites  | object | see the example below   | A favorite object list with user_id replaced by token_id |
+| favorites  | array  | see the example below   | A favorite object list with user_id replaced by token_id |
 
 ### favorite
 
