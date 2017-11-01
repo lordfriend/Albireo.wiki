@@ -21,7 +21,7 @@ After known the id of web hook, it should actively request the revive API to fin
 
 The whole scenario time sequence chart:
 
-
+![Initial Scenario](https://github.com/lordfriend/Albireo/blob/gh-pages/initial-scenario-webhook.png)
 
 # Create a web hook
 
