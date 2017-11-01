@@ -9,9 +9,9 @@ The event object has the following structure:
 | field name | type   | example                  | explanation                                         |
 |------------|--------|--------------------------|-----------------------------------------------------|
 | event_type | string | "EPISODE_DOWNLOAD"       | This value is constant value on this type of event. |
-| episode    | object | `See the following table`| the episode information.                            |
+| episode    | object | `see the example below`  | the episode information.                            |
 
-## episode object
+### episode object
 
 ```json
 {
@@ -48,5 +48,27 @@ The event object has the following structure:
     "air_weekday": 6,
     "eps": 12,
   }
+}
+```
+
+# User Favorite Change Event
+
+When user change its favorite, include add, change status of a favorite, this event will be emitted.
+
+## data structure
+
+| field name | type   | example                 | explanation                                              |
+|------------|--------|-------------------------|----------------------------------------------------------|
+| event_type | string | "USER_FAVORITE_CHANGED" | This value is constant value on this type of event       |
+| favorites  | object | see the example below   | A favorite object list with user_id replaced by token_id |
+
+### favorite
+
+```json
+{
+  "id": "808a7d09-629f-41a3-a1bc-0924a95c5cc6",
+  "token_id": "afb23de8d",
+  "bangumi_id": "46a469ee-5041-4f7c-8bf3-43ea6166a728",
+  "status": 3
 }
 ```
