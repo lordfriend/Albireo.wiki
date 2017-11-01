@@ -1,4 +1,27 @@
 For the developer who want develop a web hook of this project.
+# Overview
+
+Web hook allows you to build an tool which can subscribe the event of Albireo server. Once an event is triggered. Albireo server will send an HTTP POST event to your registered URL. Web hook can useful to make some
+notification when an episode is downloaded and push the notification to user.
+
+## Events
+There several events available. See Web Hook Events
+
+## How it works
+
+A Web hook relies on several APIs and responds several events to work. To make thing simple, we explain the interaction of web hook and Albireo server by different scenarios. 
+
+### Initial Scenarios.
+
+When you setup an web hook, it is waiting for events. At this very point of time, Albireo server doesn't know the web hook and the web hook is either not allow to access any API. You need register the web hook (if you are not admin, contact admin to help you register your web hook). 
+
+When a web hook is registered, a keep alive event will be emitted to your configured URL, Web Hook should consume this event and save the web_hook_id to a persistent storage. and then respond this id as http response body.
+
+After known the id of web hook, it should actively request the revive API to finish this procedure.
+
+The whole scenario time sequence chart:
+
+
 
 # Create a web hook
 
