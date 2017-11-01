@@ -5,7 +5,7 @@ Web hook allows you to build an tool which can subscribe the event of Albireo se
 notification when an episode is downloaded and push the notification to user.
 
 ## Events
-There several events available. See Web Hook Events
+There several events available. See [Web Hook Events](https://github.com/lordfriend/Albireo/wiki/Web-Hook-Events)
 
 ## How it works
 
