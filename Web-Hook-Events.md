@@ -2,7 +2,7 @@
 
 When an episode is downloaded and ready to be played, this event will be emitted.
 
-## data structure
+## Event Schema
 
 The event object has the following structure:
 
@@ -55,7 +55,7 @@ The event object has the following structure:
 
 When user change its favorite, include add, change status of a favorite, this event will be emitted.
 
-## data structure
+## Event Schema
 
 | field name | type   | example                 | explanation                                              |
 |------------|--------|-------------------------|----------------------------------------------------------|
@@ -72,3 +72,17 @@ When user change its favorite, include add, change status of a favorite, this ev
   "status": 3
 }
 ```
+
+# Keep Alive Event
+
+When a web hook is not dead, every 5 minute this event will be emitted to ensure the web hook is working. This event will also be a notification for the last event result.
+
+## Event Schema
+
+| field name  | type   | example                                | explanation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+|-------------|--------|----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| event_type  | string | "KEEP_ALIVE"                           | This value is constant value on this type of event                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| url         | string | "http://localhost:9800/"               | URL of this web hook                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| status      | number | 1                                      | This the current status of web hook, reflect if the last event is successful.  If a web hook finds this value is 2, that means an error is occurred during the last event, the web hook may have some obsolete data. it must manually request the `revive` API with all its token to get the latest information.  If a web hook finds this value is 4, it should also request `revive` API with an empty token list to finish the initial procedure. Besides, this is also the only way for a web hook to know its registered ID. |
+| web_hook_id | number | `d92db89d-54f2-43aa-82d9-205aad99b96e` | Useful for the first initial event.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+
