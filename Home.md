@@ -3,4 +3,4 @@ Albireo is a backend program written with python. It provide bangumi management,
 
 [Roadmap](https://github.com/lordfriend/Albireo/wiki/Roadmap)
 
-[Web Hook](https://github.com/lordfriend/Albireo/wiki/Web-Hook-Events)
+[Web Hook](https://github.com/lordfriend/Albireo/wiki/Web-Hook-Guide)
