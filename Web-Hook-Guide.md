@@ -60,4 +60,4 @@ Give a token to your user, which is a identifier for your user in your web hook.
 
 You can make this progress simple by send an url to your user, then the process will be finished by one click.
 
-The url should be http(s)://<albireo server>/settings/user?token_id=<your token id>&web_hook_id=<your web hook id>
+The url should be `http(s)://<albireo server>/settings/user?token_id=<your token id>&web_hook_id=<your web hook id>`
