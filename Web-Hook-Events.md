@@ -3,7 +3,7 @@
 When an episode is downloaded and ready to be played, this event will be emitted.
 
 ## Headers:
-`X-WebHook-Event-Type: EPISODE_DOWNLOAD`
+`X-Web-Hook-Event-Type: EPISODE_DOWNLOAD`
 
 ## Response from web hook
 `<id of the web hook>`
@@ -61,7 +61,7 @@ The event object has the following structure:
 When user add a web hook token.
 
 ## Headers:
-`X-WebHook-Event-Type: TOKEN_ADDED`
+`X-Web-Hook-Event-Type: TOKEN_ADDED`
 
 ## Response from web hook
 `<id of the web hook>`
@@ -78,7 +78,7 @@ When user add a web hook token.
 When user change its favorite, include add, change status of a favorite, this event will be emitted.
 
 ## Headers:
-`X-WebHook-Event-Type: USER_FAVORITE_CHANGED`
+`X-Web-Hook-Event-Type: USER_FAVORITE_CHANGED`
 
 ## Response from web hook
 `<id of the web hook>`
@@ -105,7 +105,7 @@ When user change its favorite, include add, change status of a favorite, this ev
 When a web hook is not dead, every 5 minute this event will be emitted to ensure the web hook is working. This event will also be a notification for the last event result.
 
 ## Headers:
-`X-WebHook-Event-Type: KEEP_ALIVE`
+`X-Web-Hook-Event-Type: KEEP_ALIVE`
 
 ## Response from web hook
 `<id of the web hook>`
@@ -120,7 +120,7 @@ When a web hook is not dead, every 5 minute this event will be emitted to ensure
 When a web hook is registered, this event will be emitted once. Web Hook should request `revive` API to finish the initial process.
 
 ## Headers:
-`X-WebHook-Event-Type: INITIAL`
+`X-Web-Hook-Event-Type: INITIAL`
 
 
 ## Response from web hook
