@@ -54,6 +54,7 @@ fill the new web hook dialog with the three key information about your web hook.
 - name, this is the name of your web hook, it must be unique among the Albireo server.
 - description, it is also required to tell the user what is the web hook supposed to do and what's the privacy policy. Note that this is only a plain text. html or markdown is not worked.
 - url, this is your web hook access point, the Albireo server will send event to this url. it must respond correctly.
+- shared_secret, can be any string, this will be used to generate signature.
 
 ## Tell your user to add a token for your web hook.
 Give a token to your user, which is a identifier for your user in your web hook. and let them to add in their user center.
