@@ -1,3 +1,6 @@
+# How to generate signature
+To authenticate the request, every event has a header `X-Web-Hook-Signature`, a web hook should use HMAC sha256 with `shared_secret` key which is provided when registered with `web_hook_id` to generate a hex string hash then compare with the signature to make sure the request is authorized.
+
 # Episode Event
 
 When an episode is downloaded and ready to be played, this event will be emitted.
