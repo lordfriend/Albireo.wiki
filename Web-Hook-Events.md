@@ -96,6 +96,12 @@ When a web hook is not dead, every 5 minute this event will be emitted to ensure
 # Initial Event
 When a web hook is registered, this event will be emitted once. Web Hook should request `revive` API to finish the initial process.
 
+## Response of web hook
+
+`<id of the web hook>`
+
+## Event Schema
+
 | field name  | type   | example                                | explanation                                                |
 |-------------|--------|----------------------------------------|------------------------------------------------------------|
 | event_type  | string | "INITIAL"                              | This value is constant value on this type of event         |
