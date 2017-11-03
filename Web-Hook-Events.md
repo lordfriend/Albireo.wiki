@@ -1,5 +1,9 @@
 # How to generate signature
-To authenticate the request, every event has a header `X-Web-Hook-Signature`, a web hook should use HMAC sha256 with `shared_secret` key which is provided when registered with `web_hook_id` to generate a hex string hash then compare with the signature to make sure the request is authorized.
+To authenticate the request, every event has a header `X-Web-Hook-Signature`, a web hook should use HMAC sha256 with `shared_secret` key which is provided when registered with event to generate a hex string hash then compare with the signature to make sure the request is authorized.
+
+message has the following format (event_time can be found in header X-Web-Hook-Event-Time):
+
+`web_hook_id=<id>&event_time=<event_time>`
 
 # Episode Event
 
@@ -7,6 +11,7 @@ When an episode is downloaded and ready to be played, this event will be emitted
 
 ## Headers:
 ```
+X-Web-Hook-Event-Time: <utc milliseconds from epoch> (for example: 1509704329938)
 X-Web-Hook-Event-Type: EPISODE_DOWNLOAD
 X-Web-Hook-Signature: <singature hash>
 ```
@@ -68,7 +73,8 @@ When user add a web hook token.
 
 ## Headers:
 ```
-X-Web-Hook-Event-Type: TOKEN_ADDED
+X-Web-Hook-Event-Time: <utc milliseconds from epoch> (for example: 1509704329938)
+X-Web-Hook-Event-Type: EPISODE_DOWNLOAD
 X-Web-Hook-Signature: <singature hash>
 ```
 
@@ -88,7 +94,8 @@ When user change its favorite, include add, change status of a favorite, this ev
 
 ## Headers:
 ```
-X-Web-Hook-Event-Type: USER_FAVORITE_CHANGED
+X-Web-Hook-Event-Time: <utc milliseconds from epoch> (for example: 1509704329938)
+X-Web-Hook-Event-Type: EPISODE_DOWNLOAD
 X-Web-Hook-Signature: <singature hash>
 ```
 
@@ -118,7 +125,8 @@ When a web hook is not dead, every 5 minute this event will be emitted to ensure
 
 ## Headers:
 ```
-X-Web-Hook-Event-Type: KEEP_ALIVE
+X-Web-Hook-Event-Time: <utc milliseconds from epoch> (for example: 1509704329938)
+X-Web-Hook-Event-Type: EPISODE_DOWNLOAD
 X-Web-Hook-Signature: <singature hash>
 ```
 
@@ -136,7 +144,8 @@ When a web hook is registered, this event will be emitted once. Web Hook should 
 
 ## Headers:
 ```
-X-Web-Hook-Event-Type: INITIAL
+X-Web-Hook-Event-Time: <utc milliseconds from epoch> (for example: 1509704329938)
+X-Web-Hook-Event-Type: EPISODE_DOWNLOAD
 X-Web-Hook-Signature: <singature hash>
 ```
 
