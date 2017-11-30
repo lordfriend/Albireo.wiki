@@ -1,7 +1,7 @@
 For the developer who want develop a web hook of this project.
 # Overview
 
-Web hook allows you to build an tool which can subscribe the event of Albireo server. Once an event is triggered. Albireo server will send an HTTP POST event to your registered URL. Web hook can useful to make some
+Web hook allows you to build an tool which can subscribe the event of Albireo server. Once an event is triggered. Albireo server will send an HTTP POST event to your registered URL. Web hook can be useful to make some
 notification when an episode is downloaded and push the notification to user.
 
 ## Events
