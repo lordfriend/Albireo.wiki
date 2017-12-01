@@ -74,7 +74,7 @@ When user add a web hook token.
 ## Headers:
 ```
 X-Web-Hook-Event-Time: <utc milliseconds from epoch> (for example: 1509704329938)
-X-Web-Hook-Event-Type: EPISODE_DOWNLOAD
+X-Web-Hook-Event-Type: TOKEN_ADDED
 X-Web-Hook-Signature: <singature hash>
 ```
 
@@ -95,7 +95,7 @@ When user change its favorite, include add, change status of a favorite, this ev
 ## Headers:
 ```
 X-Web-Hook-Event-Time: <utc milliseconds from epoch> (for example: 1509704329938)
-X-Web-Hook-Event-Type: EPISODE_DOWNLOAD
+X-Web-Hook-Event-Type: USER_FAVORITE_CHANGED
 X-Web-Hook-Signature: <singature hash>
 ```
 
@@ -126,7 +126,7 @@ When a web hook is not dead, every 5 minute this event will be emitted to ensure
 ## Headers:
 ```
 X-Web-Hook-Event-Time: <utc milliseconds from epoch> (for example: 1509704329938)
-X-Web-Hook-Event-Type: EPISODE_DOWNLOAD
+X-Web-Hook-Event-Type: KEEP_ALIVE
 X-Web-Hook-Signature: <singature hash>
 ```
 
@@ -145,7 +145,7 @@ When a web hook is registered, this event will be emitted once. Web Hook should 
 ## Headers:
 ```
 X-Web-Hook-Event-Time: <utc milliseconds from epoch> (for example: 1509704329938)
-X-Web-Hook-Event-Type: EPISODE_DOWNLOAD
+X-Web-Hook-Event-Type: INITIAL
 X-Web-Hook-Signature: <singature hash>
 ```
 
