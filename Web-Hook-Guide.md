@@ -56,9 +56,11 @@ fill the new web hook dialog with the three key information about your web hook.
 - url, this is your web hook access point, the Albireo server will send event to this url. it must respond correctly.
 - shared_secret, can be any string, this will be used to generate signature.
 
+**You also need select required permissions for your web hook. **
+
 ## Tell your user to add a token for your web hook.
 Give a token to your user, which is a identifier for your user in your web hook. and let them to add in their user center.
 
 You can make this progress simple by send an url to your user, then the process will be finished by one click.
 
-The url should be `http(s)://<albireo server>/settings/user?token_id=<your token id>&web_hook_id=<your web hook id>&web_hook_name=<your web hook name>`
+The url should be `http(s)://<albireo server>/settings/user?token_id=<your token id>&web_hook_id=<your web hook id>`
