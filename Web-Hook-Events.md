@@ -160,3 +160,25 @@ X-Web-Hook-Signature: <singature hash>
 |-------------|--------|----------------------------------------|------------------------------------------------------------|
 | url         | string | "http://localhost:9800/"               | URL of this web hook                                       |
 | web_hook_id | number | `d92db89d-54f2-43aa-82d9-205aad99b96e` | Web hook should store this id for response and future use. |
+
+# User Email Changed
+When user email address changed and confirmed, web hook will be informed and received the new email address.
+
+## Headers:
+```
+X-Web-Hook-Event-Time: <utc milliseconds from epoch> (for example: 1509704329938)
+X-Web-Hook-Event-Type: USER_EMAIL_CHANGED
+X-Web-Hook-Signature: <singature hash>
+```
+
+
+## Response from web hook
+
+`<id of the web hook>`
+
+## Event Schema
+
+| field name  | type   | example                                | explanation                                                |
+|-------------|--------|----------------------------------------|------------------------------------------------------------|
+| email      | string | "johndoe@example.com"               | user's new email address                                       |
+| token     | string | `adb26sf` | token id in web hook represent a user. |
