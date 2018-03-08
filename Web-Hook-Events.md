@@ -1,5 +1,5 @@
-# How to generate signature
-To authenticate the request, every event has a header `X-Web-Hook-Signature`, a web hook should use HMAC sha256 with `shared_secret` key which is provided when registered with event to generate a hex string hash then compare with the signature to make sure the request is authorized.
+# How to generate a signature
+To authenticate the request, every event has a header `X-Web-Hook-Signature`, a web hook should use HMAC sha256 with `shared_secret` key which is provided when registered with an event to generate a hex string hash then compare with the signature to make sure the request is authorized.
 
 message has the following format (event_time can be found in header X-Web-Hook-Event-Time):
 
@@ -69,7 +69,7 @@ The event object has the following structure:
 
 # Token Added Event
 
-When user add a web hook token.
+When a user added a web hook token.
 
 ## Headers:
 ```
@@ -119,9 +119,30 @@ X-Web-Hook-Signature: <singature hash>
 }
 ```
 
+# Token Added Event
+
+When user removed a webhook token.
+
+## Headers:
+```
+X-Web-Hook-Event-Time: <utc milliseconds from epoch> (for example: 1509704329938)
+X-Web-Hook-Event-Type: TOKEN_REMOVED
+X-Web-Hook-Signature: <singature hash>
+```
+
+## Response from webhook
+`<id of the web hook>`
+
+## Event Schema
+
+| field name | type   | example                 | explanation                                              |
+|------------|--------|-------------------------|----------------------------------------------------------|
+| token_id   | string | f2da2001                | removed token_id                                         |
+
+
 # Keep Alive Event
 
-When a web hook is not dead, every 5 minute this event will be emitted to ensure the web hook is working. This event will also be a notification for the last event result.
+When a web hook is not dead, every 5 minutes this event will be emitted to ensure the web hook is working. This event will also be a notification for the last event result.
 
 ## Headers:
 ```
@@ -137,7 +158,7 @@ X-Web-Hook-Signature: <singature hash>
 
 | field name  | type   | example                                | explanation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |-------------|--------|----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| status      | number | 1                                      | This the current status of web hook, reflect if the last event is successful.  If a web hook finds this value is 2, that means an error is occurred during the last event, the web hook may have some obsolete data. it must manually request the `revive` API with all its token to get the latest information.|
+| status      | number | 1                                      | This the current status of web hook, reflect if the last event is successful.  If a web hook finds this value is 2, that means an error has occurred during the last event, the web hook may have some obsolete data. it must manually request the `revive` API with all its token to get the latest information.|
 
 # Initial Event
 When a web hook is registered, this event will be emitted once. Web Hook should request `revive` API to finish the initial process.
