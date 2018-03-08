@@ -119,7 +119,7 @@ X-Web-Hook-Signature: <singature hash>
 }
 ```
 
-# Token Added Event
+# Token Removed Event
 
 When user removed a webhook token.
 
